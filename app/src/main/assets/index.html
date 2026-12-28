@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0b1020">
+<title>HTML Studio Pro</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1020;color:#eef2ff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#151d32;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #26334d}
+.logo{font-size:19px;font-weight:800}.green{color:#4ade80;font-size:11px;font-weight:bold}
+main{max-width:1000px;margin:auto;padding:12px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:13px 0 9px;font-weight:bold}
+.preview{height:280px;background:#fff;border-radius:12px;overflow:hidden}
+iframe{width:100%;height:100%;border:0;background:#fff}
+.editor{border:1px solid #26334d;border-radius:12px;overflow:hidden;background:#151d32;margin-top:20px}
+textarea{display:block;width:100%;height:300px;resize:vertical;border:0;outline:0;padding:14px;background:#101827;color:#b7f7d0;font:13px/1.6 monospace;tab-size:2}
+.buttons{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button{border:0;border-radius:9px;padding:11px 13px;background:#27344e;color:white;font-weight:bold;font-size:13px}
+button:active{opacity:.7}.primary{background:#2563eb}.ok{background:#059669}.danger{background:#b91c1c}
+.small{font-size:12px;color:#9aa8c2;font-weight:normal}
+footer{text-align:center;color:#75829a;padding:18px;font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="logo">⚡ HTML Studio Pro</div><div class="green">● NO ADS</div></header>
+<main>
+ <div class="bar"><span>🌐 Live Viewer</span><button onclick="fullPreview()">⛶ Full Screen</button></div>
+ <div class="preview" id="previewBox"><iframe id="viewer" sandbox="allow-scripts allow-forms allow-modals"></iframe></div>
+ <div class="editor">
+  <div class="bar" style="padding:12px;margin:0"><span>📝 Code Editor</span><span class="small">index.html</span></div>
+  <textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+ </div>
+ <div class="buttons">
+  <button class="primary" onclick="runCode()">▶ RUN</button>
+  <button onclick="openFile()">📂 OPEN FILE</button>
+  <button onclick="copyCode()">COPY</button>
+  <button class="ok" onclick="saveFile()">⬇ SAVE HTML</button>
+  <button class="danger" onclick="clearCode()">CLEAR</button>
+ </div>
+ <div class="small">कोड लिखें या पेस्ट करें। RUN दबाकर रिजल्ट देखें।</div>
+</main>
+<footer>HTML Studio Pro · Offline · No Ads</footer>
+<script>
+const editor=document.getElementById('code'), viewer=document.getElementById('viewer');
+const starter=`<!DOCTYPE html>
+<html>
+<head><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font-family:Arial;text-align:center;padding:35px;background:#f0f4ff}h1{color:#2563eb}</style></head>
+<body><h1>Hello World!</h1><p>Welcome to HTML Studio Pro</p>
+<button onclick="alert('Hello!')">Click Me</button></body></html>`;
+editor.value=starter;
+function runCode(){viewer.srcdoc=editor.value}
+function openFile(){
+ if(window.Android) Android.openHtmlFile();
+ else alert('Android app में यह सुविधा उपलब्ध है।');
+}
+function saveFile(){
+ if(window.Android) Android.saveHtml(editor.value);
+ else {
+  const a=document.createElement('a'),u=URL.createObjectURL(new Blob([editor.value],{type:'text/html'}));
+  a.href=u;a.download='index.html';a.click();URL.revokeObjectURL(u);
+ }
+}
+function copyCode(){
+ if(window.Android) Android.copyText(editor.value);
+ else navigator.clipboard.writeText(editor.value).then(()=>alert('Copied')).catch(()=>alert('Copy failed'));
+}
+function clearCode(){if(confirm('पूरा कोड हटाएँ?')){editor.value='';runCode()}}
+function fullPreview(){
+ const box=document.getElementById('previewBox');
+ if(box.requestFullscreen) box.requestFullscreen().catch(()=>{});
+}
+window.loadHtmlFromAndroid=function(b64){
+ try{editor.value=new TextDecoder().decode(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)));runCode()}
+ catch(e){alert('फाइल पढ़ने में समस्या हुई')}
+};
+window.handleAndroidBack=function(){
+ if(document.fullscreenElement){document.exitFullscreen();return}
+ if(confirm('HTML Studio Pro बंद करें?')) Android.exitFullscreen();
+};
+runCode();
+</script>
+</body></html>
