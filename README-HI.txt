@@ -1,34 +1,23 @@
-HTML STUDIO PRO - ANDROID APK PROJECT
+HTML STUDIO PRO V2
 
-इस प्रोजेक्ट में:
-- Offline HTML editor और live preview
-- Full-screen preview
-- फोन से HTML फाइल खोलना
-- HTML फाइल सेव करना
-- Back handling
-- कोई विज्ञापन/Ads SDK नहीं
+Android WebView आधारित HTML Editor + Live Viewer.
+सुविधाएँ: Offline editor/viewer, full-screen preview, Android document picker से HTML खोलना,
+HTML सेव करना, copy, clear, run और back support। इसमें Ads SDK या विज्ञापन नहीं हैं।
 
-APK बनाने का आसान तरीका (Termux + GitHub Actions):
-1. ZIP extract करें।
-2. GitHub पर नया खाली repository बनाएँ।
-3. Termux में project folder खोलें:
-   pkg update
-   pkg install git
-   cd ~/storage/downloads/HTMLStudioPro
-4. GitHub repository URL लगाकर:
-   git init
-   git add .
-   git commit -m "HTML Studio Pro first build"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/REPOSITORY.git
-   git push -u origin main
-5. GitHub repository में Actions tab खोलें।
-6. "Build HTML Studio Pro APK" workflow चुनें और Run workflow दबाएँ।
-7. Build पूरा होने पर workflow run खोलें और Artifacts में HTML-Studio-Pro-APK डाउनलोड करें।
-8. ZIP extract करके app-debug.apk फोन में install करें। पहली बार Android unknown-app install अनुमति माँग सकता है।
+APK build:
+GitHub repository में इस प्रोजेक्ट की सभी फाइलें push करें। Actions में
+'Build HTML Studio Pro V2 APK' workflow चलेगा। सफल run के Artifacts से
+HTML-Studio-Pro-V2-APK डाउनलोड करें और ZIP खोलकर app-debug.apk इंस्टॉल करें।
 
-जरूरी:
-- GitHub पर repository private रखना चाहें तो रख सकते हैं।
-- यह debug APK है। इसे अपने फोन पर install/test कर सकते हैं।
-- GitHub Actions में build करने के लिए इंटरनेट जरूरी है; इंस्टॉल होने के बाद ऐप की editor/viewer सुविधा offline काम करती है।
-- Android Studio या Termux में SDK/Gradle का स्थानीय सेटअप अलग से करना पड़ेगा।
+Termux से नई repository में:
+pkg install git unzip -y
+cd ~/storage/downloads/HTMLStudioPro-V2/HTMLStudioPro
+git init
+git add .
+git commit -m "HTML Studio Pro V2"
+git branch -M main
+git remote add origin https://github.com/USERNAME/REPOSITORY.git
+git push -u origin main
+
+पुरानी repository में डालना हो तो V2 की सभी फाइलें पुराने project folder में copy/replace करें,
+फिर git add ., git commit और git push चलाएँ। .github/workflows/build.yml भी replace करें।
